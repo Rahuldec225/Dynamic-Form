@@ -1,46 +1,3 @@
-// import { NextResponse } from "next/server";
-// import { readForms, writeForms } from "@/app/lib/file";
-
-// export async function POST(req) {
-// 	try {
-// 		const body = await req.json();
-
-// 		const forms = await readForms();
-
-// 		const form = {
-// 			id: Date.now().toString(),
-// 			name: body.name,
-// 			description: body.description,
-// 			fields: body.fields,
-// 		};
-
-// 		forms.push(form);
-
-// 		await writeForms(forms);
-
-// 		return NextResponse.json({
-// 			success: true,
-// 			data: form,
-// 		});
-// 	} catch (err) {
-// 		return NextResponse.json(
-// 			{
-// 				success: false,
-// 				message: err.message,
-// 			},
-// 			{ status: 500 },
-// 		);
-// 	}
-// }
-
-// export async function GET() {
-// 	const forms = await readForms();
-
-// 	return NextResponse.json({
-// 		success: true,
-// 		data: forms,
-// 	});
-// }
 
 import { readForms, writeForms, generateId } from "@/lib/file";
 import { success, failure } from "@/lib/response";
@@ -55,6 +12,7 @@ export async function POST(request) {
 		let body;
 		try {
 			body = await request.json();
+			console.log("line 16 body",body)
 		} catch {
 			return failure("Invalid JSON body", 400);
 		}

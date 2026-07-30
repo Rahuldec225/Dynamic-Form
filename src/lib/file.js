@@ -1,18 +1,3 @@
-// import fs from "fs/promises";
-// import path from "path";
-
-// const filePath = path.join(process.cwd(),"src" ,"app", "data", "forms.json");
-
-// export async function readForms() {
-//   const data = await fs.readFile(filePath, "utf8");
-//   return JSON.parse(data);
-// }
-
-// export async function writeForms(forms) {
-//   await fs.writeFile(filePath, JSON.stringify(forms, null, 2));
-// }
-
-
 import fs from "fs/promises";
 import path from "path";
 import crypto from "crypto";

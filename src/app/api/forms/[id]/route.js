@@ -1,27 +1,3 @@
-// import { NextResponse } from "next/server";
-// import { readForms } from "@/app/lib/file";
-
-// export async function GET(req, { params }) {
-// 	const forms = await readForms();
-
-// 	const form = forms.find((f) => f.id === params.id);
-
-// 	if (!form) {
-// 		return NextResponse.json(
-// 			{
-// 				success: false,
-// 				message: "Form not found",
-// 			},
-// 			{ status: 404 },
-// 		);
-// 	}
-
-// 	return NextResponse.json({
-// 		success: true,
-// 		data: form,
-// 	});
-// }
-
 
 import { readForms, writeForms, readSubmissions, writeSubmissions } from "@/lib/file";
 import { success, failure } from "@/lib/response";
@@ -34,14 +10,10 @@ import { FORM_STATUSES } from "@/lib/constants";
 export async function GET(request, { params }) {
   try {
     const { id } = await params;
-    console.log("line 37",params)
-    console.log("line 37 request",request)
-    console.log(id)
     if (!id) return failure("Form id is required", 400);
 
     const forms = await readForms();
     const form = forms.find((f) => f.id === id);
-
     if (!form) return failure("Form not found", 404);
 
     return success(form, "Form fetched successfully");
